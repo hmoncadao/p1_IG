@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://btarlkq4epnb8"]
+
+[ext_resource type="Script" uid="uid://dqys3qlemhrfp" path="res://pivote.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://beqk05q7vbhtb" path="res://piramide.gd" id="2_noarx"]
+[ext_resource type="Script" uid="uid://bj1ehbdx6khjt" path="res://modos_malla.gd" id="3_a0tk4"]
+[ext_resource type="Script" uid="uid://c1i78kxc52ar1" path="res://piramide_2.gd" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://bljg7t03v0edm" path="res://mesh_instance_3d_2.gd" id="5_jka67"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4xowi"]
+albedo_color = Color(1, 0, 1, 1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_noarx")
+surface_material_override/0 = SubResource("StandardMaterial3D_4xowi")
+
+[node name="Pivote" type="Node3D" parent="."]
+script = ExtResource("1_a202f")
+
+[node name="Camera3D" type="Camera3D" parent="Pivote"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16031146, 0.1069625, 2.9520135)
+fov = 105.82411
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9649936, 0.2622734, 0, -0.2622734, 0.9649936, 0.6351788, 1.0937419, 2.9440997)
+
+[node name="Piramide" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+script = ExtResource("2_noarx")
+
+[node name="modos_malla" type="Node3D" parent="."]
+script = ExtResource("3_a0tk4")
+
+[node name="Piramide2" type="Node3D" parent="."]
+script = ExtResource("4_r3fl7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+skeleton = NodePath("../Piramide2")
+script = ExtResource("5_jka67")
